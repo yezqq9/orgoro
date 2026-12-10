@@ -1,0 +1,1138 @@
+/* =====================================================
+   COLORES: están todos aquí. Cambia uno y cambia en toda la página.
+   ===================================================== */
+:root {
+  --fondo: #f4f2ee;
+  --tarjeta: #ffffff;
+  --campo: #fbfaf8;
+  --texto: #23211e;
+  --suave: #77746d;
+  --linea: #e6e2da;
+  --pista: #ece8e0;          /* el "riel" vacío de las barras y del anillo */
+  --acento: #d94a33;         /* tomate: botón principal, anillo de estudio, barras */
+  --sobre-acento: #ffffff;   /* color del texto sobre el acento */
+  --descanso: #3f9b6e;       /* verde: anillo durante el descanso */
+  --sombra: 0 1px 2px rgba(40, 30, 20, 0.05), 0 10px 30px rgba(40, 30, 20, 0.06);
+  --radio: 20px;
+}
+
+/* Modo oscuro automático si tu sistema lo usa */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #141413;
+    --tarjeta: #1d1d1b;
+    --campo: #181816;
+    --texto: #ecebe6;
+    --suave: #9a9992;
+    --linea: #2e2e2b;
+    --pista: #2a2a27;
+    --acento: #ef6a53;
+    --sobre-acento: #1b0e0b;
+    --descanso: #5fbf8f;
+    --sombra: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* =====================================================
+   BASE
+   ===================================================== */
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.4;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Campos */
+input,
+select {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--texto);
+  background: var(--campo);
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  padding: 0.5rem 0.7rem;
+}
+
+input[type="number"] {
+  width: 5.5rem;
+  text-align: center;
+}
+
+input[type="checkbox"],
+input[type="range"] {
+  padding: 0;
+  border: none;
+  background: none;
+  accent-color: var(--acento);
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+select option {
+  background: var(--tarjeta);
+  color: var(--texto);
+}
+
+/* Botones */
+button {
+  font: inherit;
+  color: var(--texto);
+  background: transparent;
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  padding: 0.9rem 1.2rem;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.05s;
+}
+
+button:hover {
+  border-color: var(--suave);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button.chico {
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+/* =====================================================
+   BARRA SUPERIOR
+   ===================================================== */
+.superior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 1100px;
+  margin: 0 auto 1rem;
+  padding: 0.25rem 0.25rem;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.punto {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--acento);
+}
+
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* =====================================================
+   REJILLA DE TARJETAS
+   ===================================================== */
+.rejilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+  box-shadow: var(--sombra);
+}
+
+/* el personaje ocupa todo el ancho, debajo */
+#personaje {
+  grid-column: 1 / -1;
+}
+
+/* Títulos pequeños dentro de las tarjetas */
+.titulo {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--suave);
+}
+
+/* =====================================================
+   TARJETA DEL RELOJ
+   ===================================================== */
+#enfoque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding-block: 2rem;
+}
+
+/* La etiqueta de fase, como una píldora */
+#fase {
+  max-width: 100%;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: var(--pista);
+  color: var(--suave);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* El anillo de progreso: se llena a medida que pasa el bloque.
+   Su avance (--progreso, de 0 a 1) lo pone app.js. */
+.anillo {
+  --grosor: 12px;
+  --color-fase: var(--acento);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(19rem, 100%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(var(--color-fase) calc(var(--progreso, 0) * 360deg), var(--pista) 0);
+}
+
+.anillo[data-fase="descanso"] {
+  --color-fase: var(--descanso);
+}
+
+/* el círculo de adentro, que deja visible solo el borde del anillo */
+.anillo::before {
+  content: "";
+  position: absolute;
+  inset: var(--grosor);
+  border-radius: 50%;
+  background: var(--tarjeta);
+}
+
+#reloj {
+  position: relative;
+  font-size: clamp(3rem, 13vw, 4.75rem);
+  font-weight: 300;
+  font-variant-numeric: tabular-nums; /* los números no "bailan" al cambiar */
+  line-height: 1;
+}
+
+#restante {
+  min-height: 1.4em;
+  text-align: center;
+  color: var(--suave);
+  font-size: 0.9rem;
+}
+
+/* Botones grandes: Iniciar ocupa el doble */
+.botones {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 28rem;
+}
+
+.botones button {
+  padding-block: 1.1rem;
+  font-size: 1.15rem;
+}
+
+#iniciar {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: var(--sobre-acento);
+  font-weight: 600;
+}
+
+#iniciar:hover {
+  filter: brightness(1.06);
+}
+
+/* =====================================================
+   TARJETA DEL PLAN
+   ===================================================== */
+.ritmo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--suave);
+  font-size: 0.95rem;
+}
+
+.ritmo label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fila-plan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--suave);
+}
+
+.fila-plan select {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+#listaPlan {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+#listaPlan li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--linea);
+  font-size: 0.95rem;
+}
+
+#totalPlan {
+  margin-top: 0.75rem;
+  color: var(--suave);
+  font-size: 0.9rem;
+}
+
+/* =====================================================
+   TARJETA DEL PERSONAJE Y SUS SKILLS
+   ===================================================== */
+#personaje {
+  display: flex;
+  flex-wrap: wrap;       /* en pantallas angostas, las skills bajan debajo del personaje */
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 0 0 12rem;
+  margin: 0 auto;
+}
+
+#skills {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.nombre {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+/* Avatar: círculo simple; con 3D pasa a ser una caja con el lienzo dentro */
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 6rem;
+  height: 6rem;
+  overflow: hidden;
+  border: 2px solid var(--color-pj, var(--linea));
+  border-radius: 50%;
+  font-size: 1.5rem;
+}
+
+.avatar.avatar3d {
+  width: auto;
+  height: auto;
+  border-radius: 16px;
+  background: var(--campo);
+}
+
+.avatar canvas {
+  display: block;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Skills desplegables */
+details {
+  margin-bottom: 0.5rem;
+}
+
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Una fila: nombre, barra y nivel */
+.skill {
+  display: grid;
+  grid-template-columns: 1fr 2fr 4rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.45rem 0;
+}
+
+.skill.padre {
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+/* la flechita que indica si está plegado o desplegado */
+.skill.padre span:first-child::before {
+  content: "▸";
+  display: inline-block;
+  width: 1.1rem;
+  color: var(--suave);
+}
+
+details[open] .skill.padre span:first-child::before {
+  content: "▾";
+}
+
+.skill:not(.padre) {
+  padding-left: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--suave);
+}
+
+.nivel {
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.barra {
+  height: 0.55rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--pista);
+}
+
+.relleno {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-pj, var(--acento));
+}
+
+/* =====================================================
+   EDITOR DEL PERSONAJE
+   ===================================================== */
+/* La ventana emergente */
+dialog {
+  width: min(46rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  overflow: hidden; /* el scroll lo maneja el cuerpo de la ventana, no la ventana entera */
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  background: var(--tarjeta);
+  color: var(--texto);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+}
+
+dialog::backdrop {
+  background: rgba(20, 18, 15, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.dialogo {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 2rem);
+}
+
+.dialogo-cabecera,
+.dialogo-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+}
+
+.dialogo-cabecera {
+  border-bottom: 1px solid var(--linea);
+}
+
+.dialogo-cabecera h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.dialogo-pie {
+  justify-content: flex-end;
+  border-top: 1px solid var(--linea);
+}
+
+.dialogo-pie button {
+  padding: 0.7rem 2rem;
+  background: var(--acento);
+  border-color: var(--acento);
+  color: var(--sobre-acento);
+  font-weight: 600;
+}
+
+/* el cuerpo: el muñeco a la izquierda y los controles a la derecha */
+.dialogo-cuerpo {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: 1.5rem;
+  padding: 1.25rem;
+  overflow-y: auto;
+}
+
+.dialogo-vista {
+  display: flex;
+  justify-content: center;
+  align-self: start;
+  position: sticky;
+  top: 0;
+}
+
+/* los controles, en dos columnas */
+.editor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem 1rem;
+  align-content: start;
+  text-align: left;
+}
+
+.editor .campo,
+.editor .casilla,
+.editor button {
+  grid-column: 1 / -1;
+}
+
+.editor button {
+  justify-self: start;
+}
+
+.editor label,
+.editor .campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.editor input,
+.editor select {
+  width: 100%;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.editor input[type="color"] {
+  height: 2.2rem;
+  padding: 0.15rem;
+  cursor: pointer;
+}
+
+.editor input[type="file"] {
+  padding: 0.3rem;
+  font-size: 0.8rem;
+}
+
+.editor .casilla {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.editor input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+/* Con 3D activo, se ocultan los campos que solo sirven al avatar simple... */
+.modo3d .solo2d {
+  display: none;
+}
+
+/* ...y los controles del muñeco 3D solo se ven cuando el 3D está activo */
+.editor .solo3d {
+  display: none;
+}
+
+.modo3d .solo3d {
+  display: flex;
+}
+
+/* Muestras redondas de color de piel */
+.muestras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.muestras button {
+  width: 1.8rem;
+  height: 1.8rem;
+  padding: 0;
+  border: 2px solid var(--linea);
+  border-radius: 50%;
+}
+
+.muestras button.activa {
+  border-color: var(--texto);
+}
+
+/* =====================================================
+   PESTAÑITA DE SONIDO
+   ===================================================== */
+#sonidoTab {
+  position: relative;
+}
+
+#sonidoPanel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 16rem;
+  max-width: calc(100vw - 2rem);
+  padding: 1rem;
+  border: 1px solid var(--linea);
+  border-radius: 14px;
+  background: var(--tarjeta);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+#sonidoPanel label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: var(--suave);
+  font-size: 0.9rem;
+}
+
+#sonidoPanel select,
+#sonidoPanel input[type="file"],
+#sonidoPanel input[type="range"] {
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+#sonidoPanel small {
+  font-size: 0.75rem;
+}
+
+#sonidoPanel .casilla {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#sonidoPanel input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+/* =====================================================
+   REGISTRO: NOTAS E HISTORIAL
+   ===================================================== */
+.pestanas {
+  display: flex;
+  gap: 0.25rem;
+  margin-left: auto;
+  margin-right: 0.75rem;
+  padding: 0.2rem;
+  border-radius: 12px;
+  background: var(--pista);
+}
+
+.pestana {
+  padding: 0.4rem 0.9rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: var(--suave);
+}
+
+.pestana.activa {
+  background: var(--tarjeta);
+  color: var(--texto);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+/* este diálogo no lleva el muñeco al lado: una sola columna */
+.dialogo-cuerpo.una {
+  grid-template-columns: 1fr;
+  min-height: 24rem; /* así la ventana no cambia de altura al pasar de una pestaña a otra */
+}
+
+.registro-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.registro-controles label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: var(--suave);
+  font-size: 0.9rem;
+}
+
+.seccion-aparte {
+  margin-top: 2rem;
+}
+
+/* el resultado del ramo: aprobado, reprobado o en curso */
+.nota-estado {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 1rem 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--linea);
+  border-left-width: 4px;
+  border-radius: 12px;
+}
+
+.nota-estado.ok {
+  border-left-color: var(--descanso);
+}
+
+.nota-estado.mal {
+  border-left-color: var(--acento);
+}
+
+.nota-estado.neutro {
+  border-left-color: var(--suave);
+}
+
+.nota-estado .principal {
+  font-weight: 600;
+}
+
+.nota-estado .detalle {
+  color: var(--suave);
+  font-size: 0.9rem;
+}
+
+.nota-estado .alerta {
+  color: var(--acento);
+  font-size: 0.85rem;
+}
+
+/* las evaluaciones: nombre, nota, peso y quitar */
+.nota-fila {
+  display: grid;
+  grid-template-columns: 1fr 5.5rem 5.5rem 2.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.nota-fila input {
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+
+.nota-fila button {
+  padding: 0.45rem 0;
+}
+
+.nota-encabezado {
+  color: var(--suave);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.vacio {
+  margin: 0.5rem 0 1rem;
+  color: var(--suave);
+  font-size: 0.9rem;
+}
+
+/* la etiqueta de estado, como una píldora */
+.chip-estado {
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.chip-estado.ok {
+  background: color-mix(in srgb, var(--descanso) 20%, transparent);
+  color: var(--descanso);
+}
+
+.chip-estado.mal {
+  background: color-mix(in srgb, var(--acento) 18%, transparent);
+  color: var(--acento);
+}
+
+.chip-estado.neutro {
+  background: var(--pista);
+  color: var(--suave);
+}
+
+/* "Todos mis ramos": cada fila es un botón que lleva a ese ramo */
+.resumen-ramos {
+  margin-bottom: 0.5rem;
+  color: var(--suave);
+  font-size: 0.85rem;
+}
+
+.ramo-fila {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  margin-bottom: 0.35rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+.ramo-valor {
+  color: var(--suave);
+  font-variant-numeric: tabular-nums;
+}
+
+/* historial: un bloque por día */
+.hist-total {
+  margin: 1.5rem 0 1rem;
+  color: var(--suave);
+  font-size: 0.95rem;
+}
+
+.hist-total strong {
+  color: var(--texto);
+}
+
+.hist-dia {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+}
+
+.hist-dia-cabecera {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+/* la fecha empieza con mayúscula, pero "de" y los meses quedan en minúscula */
+.hist-dia-cabecera span:first-child::first-letter {
+  text-transform: uppercase;
+}
+
+.hist-dia-cabecera span:last-child {
+  color: var(--suave);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+}
+
+.hist-linea {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.2rem 0;
+  color: var(--suave);
+  font-size: 0.9rem;
+}
+
+.hist-linea span:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+.hist-fila {
+  display: grid;
+  grid-template-columns: 1fr 2fr 6rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem 0;
+  font-size: 0.9rem;
+}
+
+.hist-fila span:last-child {
+  text-align: right;
+  color: var(--suave);
+  font-variant-numeric: tabular-nums;
+}
+
+/* =====================================================
+   ORO Y TIENDA
+   ===================================================== */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button:disabled:hover {
+  border-color: var(--linea);
+}
+
+.oro {
+  position: relative;
+}
+
+/* el "+25" que flota debajo del contador cuando ganas oro */
+.oro-delta {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 0.25rem;
+  color: var(--acento);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.oro-delta.sube {
+  animation: flota-oro 1.8s ease-out;
+}
+
+@keyframes flota-oro {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.oro-tienda {
+  margin-left: auto;
+  margin-right: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.tienda-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.tienda-nota {
+  color: var(--suave);
+  font-size: 0.85rem;
+}
+
+.tienda-seccion h4 {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--suave);
+}
+
+.tienda-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.tienda-item .nombre-item {
+  flex: 1;
+}
+
+.tienda-item .precio-item {
+  color: var(--suave);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tienda-item button {
+  min-width: 7.5rem;
+}
+
+/* =====================================================
+   PERSONALIDAD DEL PERSONAJE
+   ===================================================== */
+.personalidad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  text-align: center;
+}
+
+.titulo-pj {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.cualidades-pj {
+  color: var(--suave);
+  font-size: 0.8rem;
+}
+
+/* los rasgos desbloqueados, como etiquetas pequeñas */
+.rasgos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.rasgo {
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--c, var(--linea));
+  border-radius: 999px;
+  color: var(--suave);
+  font-size: 0.72rem;
+}
+
+.proximo {
+  color: var(--suave);
+  font-size: 0.75rem;
+}
+
+/* =====================================================
+   AVISO DE SUBIDA DE NIVEL
+   ===================================================== */
+.aviso-nivel {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.9rem 1.25rem;
+  border: 1px solid var(--linea);
+  border-left: 4px solid var(--acento);
+  border-radius: 14px;
+  background: var(--tarjeta);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  transform: translateX(-50%);
+}
+
+.aviso-nivel.visible {
+  animation: entrada-aviso 0.35s ease-out;
+}
+
+@keyframes entrada-aviso {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.aviso-titulo {
+  font-weight: 600;
+}
+
+.aviso-linea {
+  color: var(--suave);
+  font-size: 0.9rem;
+}
+
+/* =====================================================
+   PANTALLAS ANGOSTAS (celular)
+   ===================================================== */
+@media (max-width: 800px) {
+  .rejilla {
+    grid-template-columns: 1fr;
+  }
+
+  .tarjeta {
+    padding: 1.25rem;
+  }
+
+  .superior {
+    justify-content: center;
+  }
+
+  /* en el celular, el muñeco queda arriba y los controles debajo, en una columna */
+  .dialogo-cuerpo {
+    grid-template-columns: 1fr;
+  }
+
+  .dialogo-vista {
+    position: static;
+  }
+
+  .editor {
+    grid-template-columns: 1fr;
+  }
+
+  /* en el celular el panel de sonido se abre desde la izquierda para no salirse */
+  #sonidoPanel {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

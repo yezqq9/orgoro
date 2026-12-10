@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>orgoro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Barra superior: nombre, perfil y sonido -->
+  <header class="superior">
+    <div class="marca"><span class="punto"></span>orgoro</div>
+    <div class="controles">
+      <select id="perfil" aria-label="Perfil"></select>
+      <button id="nuevoPerfil" class="chico" type="button">Nuevo perfil</button>
+      <button id="borrarPerfil" class="chico" type="button">Borrar</button>
+
+      <!-- Notas e historial de estudio -->
+      <button id="abrirRegistro" class="chico" type="button">📓 Registro</button>
+
+      <!-- Oro del personaje y acceso a la tienda -->
+      <div class="oro">
+        <button id="abrirTienda" class="chico" type="button">🪙 <span id="oroTotal">0</span> · Tienda</button>
+        <span id="oroDelta" class="oro-delta" aria-hidden="true"></span>
+      </div>
+
+      <!-- Pestañita de sonido -->
+      <div id="sonidoTab">
+        <button id="sonidoBoton" class="chico" type="button" aria-expanded="false">♪ Sonido</button>
+        <div id="sonidoPanel" hidden>
+          <label>Ambiente
+            <select id="sonidoTipo">
+              <option value="ninguno">Apagado</option>
+              <option value="lofi">Lofi</option>
+              <option value="cafe">Café</option>
+              <option value="lluvia">Lluvia</option>
+              <option value="archivo">Mi archivo</option>
+            </select>
+          </label>
+          <label id="sonidoArchivoEtiqueta" hidden>Archivo de audio
+            <input type="file" id="sonidoArchivo" accept="audio/*">
+            <small>No se guarda: al volver a abrir la página hay que elegirlo otra vez.</small>
+          </label>
+          <label>Volumen <input type="range" id="sonidoVolumen" min="0" max="100" value="40"></label>
+          <button id="sonidoPlay" class="chico" type="button">Reproducir</button>
+          <label class="casilla"><input type="checkbox" id="sonidoAviso" checked> Aviso al cambiar de bloque</label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="rejilla">
+
+    <!-- El reloj -->
+    <section class="tarjeta" id="enfoque">
+      <h2 id="fase">Estudio</h2>
+      <div class="anillo" id="anillo" data-fase="estudio">
+        <h1 id="reloj">25:00</h1>
+      </div>
+      <div id="restante"></div>
+      <div class="botones">
+        <button id="iniciar">Iniciar</button>
+        <button id="pausar">Pausar</button>
+        <button id="reiniciar">Reiniciar</button>
+      </div>
+    </section>
+
+    <!-- El plan de la sesión -->
+    <section class="tarjeta" id="plan">
+      <h3 class="titulo">Ritmo</h3>
+      <div class="ritmo">
+        <label>Estudio <input type="number" id="minEstudio" value="25" min="0.1" step="any"> min</label>
+        <label>Descanso <input type="number" id="minDescanso" value="5" min="0.1" step="any"> min</label>
+      </div>
+
+      <h3 class="titulo">Plan de la sesión</h3>
+      <div class="fila-plan">
+        <select id="planSkill" aria-label="Materia"></select>
+        <input type="number" id="planHoras" value="1" min="0.1" step="any" aria-label="Horas">
+        <span>h</span>
+        <button id="agregarPlan" class="chico">Agregar</button>
+      </div>
+      <ul id="listaPlan"></ul>
+      <div id="totalPlan"></div>
+    </section>
+
+    <!-- El personaje y sus skills -->
+    <section id="personaje" class="tarjeta">
+      <div class="cabecera">
+        <div id="avatar" class="avatar"></div>
+        <div id="nombrePersonaje" class="nombre"></div>
+        <div class="personalidad">
+          <div id="tituloPj" class="titulo-pj"></div>
+          <div id="cualidadesPj" class="cualidades-pj"></div>
+          <div id="rasgosLista" class="rasgos"></div>
+          <div id="proximoRasgo" class="proximo"></div>
+        </div>
+        <button id="abrirEditor" class="chico" type="button">Editar personaje</button>
+      </div>
+      <div id="skills"></div>
+    </section>
+
+  </main>
+
+  <!-- Ventana para editar el personaje -->
+  <dialog id="dialogoPersonaje" aria-labelledby="tituloEditor">
+    <div class="dialogo">
+      <div class="dialogo-cabecera">
+        <h3 id="tituloEditor">Editar personaje</h3>
+        <button id="cerrarEditor" class="chico" type="button" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="dialogo-cuerpo">
+        <!-- Aquí se muestra el muñeco mientras la ventana está abierta -->
+        <div class="dialogo-vista" id="vistaPersonaje"></div>
+
+        <div class="editor">
+          <label>Nombre <input type="text" id="pjNombre" maxlength="20"></label>
+          <label class="solo2d">Emoji o letra <input type="text" id="pjEmoji"></label>
+          <div class="campo solo3d">Piel <span class="muestras" id="pjPiel"></span></div>
+          <label class="solo3d">Peinado
+            <select id="pjPeinado">
+              <option value="corto">Corto</option>
+              <option value="largo">Largo</option>
+              <option value="mono">Moño</option>
+              <option value="calvo">Calvo</option>
+            </select>
+          </label>
+          <label class="solo3d">Color de pelo <input type="color" id="pjPelo" value="#3b2a20"></label>
+          <label class="solo3d">Ropa <input type="color" id="pjRopa" value="#3a6ea5"></label>
+          <label class="solo3d">Pantalón <input type="color" id="pjPantalon" value="#2b2b3a"></label>
+          <label class="solo3d">Ojos
+            <select id="pjOjos">
+              <option value="ovalados">Ovalados</option>
+              <option value="redondos">Redondos</option>
+              <option value="felices">Felices</option>
+            </select>
+          </label>
+          <label class="solo3d">Boca
+            <select id="pjBoca">
+              <option value="sonrisa">Sonrisa</option>
+              <option value="neutra">Neutra</option>
+              <option value="abierta">Abierta</option>
+            </select>
+          </label>
+          <label class="solo3d">Cejas
+            <select id="pjCejas">
+              <option value="normales">Normales</option>
+              <option value="gruesas">Gruesas</option>
+              <option value="ninguna">Ninguna</option>
+            </select>
+          </label>
+          <label class="solo3d">Lentes
+            <select id="pjLentes">
+              <option value="ninguno">Ninguno</option>
+              <option value="redondos">Redondos</option>
+              <option value="cuadrados">Cuadrados</option>
+            </select>
+          </label>
+          <label class="solo3d">Barba
+            <select id="pjBarba">
+              <option value="ninguna">Ninguna</option>
+              <option value="bigote">Bigote</option>
+              <option value="barba">Barba</option>
+            </select>
+          </label>
+          <label class="solo3d">Sombrero
+            <select id="pjSombrero">
+              <option value="ninguno">Ninguno</option>
+              <option value="gorra">Gorra</option>
+              <option value="copa">Sombrero de copa</option>
+              <option value="birrete">Birrete</option>
+              <option value="corona">Corona</option>
+            </select>
+          </label>
+          <label class="solo3d">Color del sombrero <input type="color" id="pjColorSombrero" value="#c0392b"></label>
+          <label>Color del panel <input type="color" id="pjColor" value="#222222"></label>
+          <label class="solo2d">Imagen <input type="file" id="pjImagen" accept="image/*"></label>
+          <button id="pjQuitarImagen" class="chico solo2d">Quitar imagen</button>
+          <label class="solo3d casilla"><input type="checkbox" id="pjRasgos"> Rasgos según mis skills</label>
+          <label class="solo3d casilla"><input type="checkbox" id="pjAnimar"> Animar personaje</label>
+          <button id="pjAleatorio" class="chico solo3d" type="button">Aleatorio</button>
+        </div>
+      </div>
+
+      <div class="dialogo-pie">
+        <button id="listoEditor" type="button">Listo</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Registro: notas por ramo e historial de horas estudiadas -->
+  <dialog id="dialogoRegistro" aria-labelledby="tituloRegistro">
+    <div class="dialogo">
+      <div class="dialogo-cabecera">
+        <h3 id="tituloRegistro">Registro</h3>
+        <div class="pestanas" role="tablist">
+          <button id="pestanaNotas" class="pestana activa" type="button" role="tab" aria-selected="true">Notas</button>
+          <button id="pestanaHistorial" class="pestana" type="button" role="tab" aria-selected="false">Historial</button>
+        </div>
+        <button id="cerrarRegistro" class="chico" type="button" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="dialogo-cuerpo una">
+
+        <!-- Pestaña de notas -->
+        <div id="panelNotas">
+          <div class="registro-controles">
+            <label>Ramo <select id="notasRamo"></select></label>
+          </div>
+          <div id="notasResumen"></div>
+          <div id="notasFilas"></div>
+          <button id="notasAgregar" class="chico" type="button">+ Agregar evaluación</button>
+
+          <h4 class="titulo seccion-aparte">Todos mis ramos</h4>
+          <div id="notasTodos"></div>
+        </div>
+
+        <!-- Pestaña de historial -->
+        <div id="panelHistorial" hidden>
+          <div class="registro-controles">
+            <label>Materia <select id="histMateria"></select></label>
+            <label>Período
+              <select id="histPeriodo">
+                <option value="7">Últimos 7 días</option>
+                <option value="30">Últimos 30 días</option>
+                <option value="todo">Todo</option>
+              </select>
+            </label>
+            <button id="histBorrar" class="chico" type="button">Borrar historial</button>
+          </div>
+          <div id="histTotal" class="hist-total"></div>
+          <div id="histLista"></div>
+
+          <h4 class="titulo seccion-aparte">Horas por materia</h4>
+          <div id="histPorMateria"></div>
+        </div>
+
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Tienda: aquí se gasta el oro -->
+  <dialog id="dialogoTienda" aria-labelledby="tituloTienda">
+    <div class="dialogo">
+      <div class="dialogo-cabecera">
+        <h3 id="tituloTienda">Tienda</h3>
+        <div class="oro-tienda">🪙 <span id="oroTienda">0</span></div>
+        <button id="cerrarTienda" class="chico" type="button" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="dialogo-cuerpo">
+        <!-- Aquí se muestra el muñeco mientras la tienda está abierta -->
+        <div class="dialogo-vista" id="vistaTienda"></div>
+        <div id="tiendaLista" class="tienda-lista"></div>
+      </div>
+
+      <div class="dialogo-pie">
+        <button id="listoTienda" type="button">Listo</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Aviso que aparece al subir de nivel -->
+  <div id="avisoNivel" class="aviso-nivel" role="status" aria-live="polite" hidden></div>
+
+  <script src="lib/three.min.js"></script>
+  <script src="personaje3d.js"></script>
+  <script src="skills.js"></script>
+  <script src="sonido.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
