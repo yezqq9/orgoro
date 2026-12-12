@@ -10,9 +10,21 @@ Cada bloque de estudio terminado le da al personaje experiencia (XP) en la mater
 
 Las materias son las de la malla de Ingeniería Civil en Informática y Telecomunicaciones de la Universidad Diego Portales, pero se pueden cambiar por cualquier otra (ver más abajo).
 
+## Planificar con IA (opcional)
+
+En la tarjeta del plan puedes escribir, por ejemplo, "tengo 4 horas, certamen de Cálculo I y tarea de Programación", y un modelo de IA propone el plan. Nada cambia hasta que pulsas **Usar este plan**.
+
+La IA corre en tu computador con [Ollama](https://ollama.com):
+
+1. Instala Ollama y déjalo abierto.
+2. Baja el modelo con `ollama pull llama3.2`.
+3. Haz doble clic en `abrir.cmd` (Windows), que abre la app en `http://localhost:8765`, y pulsa **✨ Planificar con IA**. Con `index.html` abierto directamente como archivo, Ollama rechaza la conexión. El progreso guardado en una de las dos formas de abrirla no aparece en la otra.
+
+Sin Ollama, el resto de la app funciona igual. El modelo se cambia en `ia.js`. Si publicas la página en GitHub Pages, Ollama rechaza la conexión salvo que agregues esa dirección en la variable de entorno `OLLAMA_ORIGINS`.
+
 ## Cómo ejecutar
 
-No hay nada que instalar ni compilar. Basta con abrir `index.html` en el navegador (Chrome, Edge o Firefox actuales). Funciona sin internet, porque la única librería externa, Three.js r149, viene incluida en la carpeta `lib/`.
+No hay nada que instalar ni compilar (salvo Ollama, si quieres usar la IA). Basta con abrir `index.html` en el navegador (Chrome, Edge o Firefox actuales). Funciona sin internet, porque la única librería externa, Three.js r149, viene incluida en la carpeta `lib/`.
 
 También se puede publicar tal cual con GitHub Pages, ya que son solo archivos estáticos.
 
@@ -102,4 +114,6 @@ No hay pruebas automáticas. La página se revisó abriéndola en Edge sin panta
 - `personaje3d.js`: el personaje 3D, sus piezas, sus acciones, sus rasgos y su animación.
 - `skills.js`: las materias y todas las tablas editables descritas arriba.
 - `sonido.js`: la música de ambiente y los avisos.
+- `ia.js`: el botón "Planificar con IA" y la llamada a Ollama.
+- `abrir.cmd` y `abrir.ps1`: abren la app en `localhost`, para usar la IA.
 - `lib/three.min.js`: Three.js r149.
