@@ -75,6 +75,20 @@
       </div>
 
       <h3 class="titulo">Plan de la sesión</h3>
+
+      <!-- Planificar con IA (necesita Ollama; ver ia.js) -->
+      <div class="fila-plan fila-ia">
+        <input type="text" id="iaTexto" maxlength="500" aria-label="Qué tienes que estudiar"
+               placeholder="Ej: 4 horas, certamen de Cálculo I y tarea de Programación">
+        <button id="iaBoton" class="chico" type="button">✨ Planificar con IA</button>
+      </div>
+      <p id="iaEstado" role="status"></p>
+      <div id="iaPropuesta" hidden>
+        <ul id="iaLista"></ul>
+        <button id="iaUsar" class="chico" type="button">Usar este plan</button>
+        <button id="iaDescartar" class="chico" type="button">Descartar</button>
+      </div>
+
       <div class="fila-plan">
         <select id="planSkill" aria-label="Materia"></select>
         <input type="number" id="planHoras" value="1" min="0.1" step="any" aria-label="Horas">
@@ -270,5 +284,6 @@
   <script src="skills.js"></script>
   <script src="sonido.js"></script>
   <script src="app.js"></script>
+  <script src="ia.js"></script>
 </body>
 </html>

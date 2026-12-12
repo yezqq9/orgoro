@@ -315,6 +315,35 @@ button.chico {
   min-width: 0;
 }
 
+/* Planificar con IA */
+.fila-ia input {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+#iaEstado {
+  margin: 0.5rem 0;
+  color: var(--suave);
+  font-size: 0.9rem;
+}
+
+#iaEstado:empty {
+  margin: 0 0 0.75rem;
+}
+
+#iaPropuesta {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--linea);
+  border-radius: 12px;
+}
+
+#iaLista {
+  margin: 0 0 0.75rem;
+  padding-left: 1.2rem;
+  font-size: 0.95rem;
+}
+
 #listaPlan {
   list-style: none;
   margin: 1rem 0 0;
